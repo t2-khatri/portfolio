@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's That Song?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quick, honest about the research. Feels like a music app, not a uni form.
+   IDEA: a "now playing" card for a song you can't name, with a sound wave that has a gap in it.
+   PICTURE: the form itself, under a short header with the broken wave drawn across it.
+   COLOUR and TYPE: white ground, near-black ink, one hot coral accent, pale blush support. Sora titles, Inter text.
+   LAYOUT: one calm column, max 680px, big tap targets, consent first, questions unlock after. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f2f0f1);--muted:light-dark(#5c5a5e,#a9a6ab);
+  --accent:#ff3d6e;--accent-ink:#ffffff;--soft:light-dark(#fff0f4,#2a1b21);--line:light-dark(#e6e2e5,#2f2c31);
+  --field:light-dark(#fafafa,#1b1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--soft);padding:clamp(28px,6vw,56px) 0 clamp(20px,4vw,36px)}
+h1{font:700 clamp(32px,7vw,48px)/1.05 Sora,system-ui,sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 22px/1.2 Sora,system-ui,sans-serif;margin:0 0 6px}
+.lede{font-size:17px;color:var(--muted);margin:0;max-width:56ch}
+.wave{display:block;width:100%;height:64px;margin:20px 0 0}
+.wave rect{fill:var(--accent)}
+.wave .q{fill:var(--ink);font:700 28px Sora,sans-serif}
+main.wrap{padding-top:28px;padding-bottom:64px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 20px;background:var(--bg)}
+.info p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.info p:last-child{margin:0}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin:0 0 10px;padding:0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.q-block{padding:18px 0;border-top:1px solid var(--line)}
+.q-block:first-of-type{border-top:0;padding-top:4px}
+label.q{display:block;font-weight:600;margin:0 0 4px}
+.hint{display:block;color:var(--muted);font-size:14px;margin:0 0 10px}
+.num{color:var(--accent);margin-right:6px}
+textarea,input[type=text]{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,button:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;min-height:44px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--field)}
+.chip input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.locked{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.gate{font-size:14px;color:var(--muted);margin:0 0 14px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{font:600 17px Inter,sans-serif;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);cursor:pointer;width:100%}
+button[disabled]{opacity:.5;cursor:default}
+.msg{margin:14px 0 0;font-size:15px}
+.msg.err{color:#d6123f}
+.done{text-align:center;padding:40px 22px}
+.done svg{width:88px;height:88px;margin:0 auto 12px;display:block}
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+@media (prefers-reduced-motion:no-preference){.wave rect{animation:bob 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}}
+@keyframes bob{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Heard a song in a video and couldn't find it?</h1>
+    <p class="lede">Tell me what happened. Six short questions about finding songs from TikTok, Reels and YouTube, especially ones in languages you don't speak.</p>
+    <svg class="wave" id="wave" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card info" aria-labelledby="about">
+    <h2 id="about">About this research</h2>
+    <p>I'm a Digital Media student at UWE Bristol. This survey is part of my User Experience module, and it takes about 5 to 10 minutes.</p>
+    <p>It's anonymous. Please don't write your name, or anyone else's name, in your answers. You can skip any question and stop at any time before you submit. Because answers are anonymous, they can't be removed after you submit.</p>
+    <p>Answers are stored securely, used only for this project and deleted when the module ends. Questions? Email Tek Khatri at Tek2.Khatri@live.uwe.ac.uk.</p>
+  </section>
+
+  <form id="survey" novalidate>
+    <section class="card">
+      <fieldset>
+        <legend>Before you start, please confirm</legend>
+        <label class="check"><input type="checkbox" class="consent" required> <span>I am 18 or over</span></label>
+        <label class="check"><input type="checkbox" class="consent" required> <span>I have read the information above</span></label>
+        <label class="check"><input type="checkbox" class="consent" required> <span>I agree to take part and for my anonymous answers to be used in this project</span></label>
+      </fieldset>
+    </section>
+
+    <section class="card locked" id="questions" aria-disabled="true">
+      <p class="gate" id="gate">Tick all three boxes above to start.</p>
+
+      <div class="q-block">
+        <label class="q" for="languages">Which languages do you speak?</label>
+        <span class="hint">Optional</span>
+        <input type="text" id="languages" name="languages" autocomplete="off">
+      </div>
+
+      <div class="q-block">
+        <fieldset>
+          <legend>Which apps do you use to listen to music?</legend>
+          <span class="hint">Optional. Pick any.</span>
+          <div class="apps" id="apps"></div>
+        </fieldset>
+      </div>
+
+      <div id="openQs"></div>
+
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="q-block">
+        <button type="submit" id="send" disabled>Send my answers</button>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </section>
+  </form>
+
+  <section class="card done" id="thanks" hidden>
+    <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="#ff3d6e"/><path d="M27 45l11 11 23-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Thank you</h2>
+    <p class="lede" style="margin:0 auto">Your answers will help me understand how people find songs they hear online.</p>
+  </section>
+</main>
+
+<footer class="wrap">UWE Bristol, BSc Digital Media. User Experience module research, 2026/27.</footer>
+
+<script>
+{
+  // Paste the Web app URL from Google Apps Script here (see SETUP.md)
+  const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+  const APPS = ["Spotify","Apple Music","YouTube Music","Amazon Music","Other"];
+  const QS = [
+    ["q1","Tell me about the last time you heard a song on TikTok, Reels or YouTube that you wanted to find.",""],
+    ["q2","What did you do next to find out what it was?","Please describe each step, for example what you tapped, typed or asked."],
+    ["q3","Have you ever tried to find a song in a language you don't speak? What happened?",""],
+    ["q4","Tell me about a time you couldn't find a song. At what point did you stop trying?",""],
+    ["q5","Once you find a song, what do you do with it so you don't lose it?",""],
+    ["q6","Is there anything you wish was easier about getting a song from a video into your music app?",""],
+    ["q7","Is there anything else you'd like to add?","Optional"]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const form = $("survey"), qBox = $("questions"), send = $("send"), msg = $("msg");
+
+  $("apps").innerHTML = APPS.map(a => `<label class="chip"><input type="checkbox" name="apps" value="${a}"><span>${a}</span></label>`).join("");
+  $("openQs").innerHTML = QS.map(([id, text, hint], i) => `
+    <div class="q-block">
+      <label class="q" for="${id}"><span class="num">${i + 1}.</span>${text}</label>
+      ${hint ? `<span class="hint">${hint}</span>` : ""}
+      <textarea id="${id}" name="${id}" maxlength="3000"></textarea>
+    </div>`).join("");
+
+  // Sound wave with a gap in the middle: the song you can't name
+  const wave = $("wave"); let bars = "";
+  for (let i = 0; i < 60; i++) {
+    if (i >= 27 && i <= 32) continue;
+    const h = 14 + Math.round(Math.abs(Math.sin(i * 0.7) * 30 + Math.cos(i * 0.31) * 14));
+    bars += `<rect x="${i * 10}" y="${32 - h / 2}" width="6" height="${h}" rx="3" style="animation-delay:${(i % 9) * 0.12}s"/>`;
+  }
+  bars += `<text class="q" x="300" y="42" text-anchor="middle">?</text>`;
+  wave.innerHTML = bars;
+
+  // Draft saving in this browser only
+  const KEY = "song-survey-draft";
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+    for (const [k, v] of Object.entries(d)) { const el = form.elements[k]; if (el && el.tagName) el.value = v; }
+  } catch (e) {}
+  form.addEventListener("input", e => {
+    if (e.target.tagName !== "TEXTAREA" && e.target.id !== "languages") return;
+    try {
+      const d = {}; for (const el of form.querySelectorAll("textarea, #languages")) d[el.name] = el.value;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (err) {}
+  });
+
+  // Consent gate
+  const consents = [...document.querySelectorAll(".consent")];
+  const gate = () => {
+    const ok = consents.every(c => c.checked);
+    qBox.classList.toggle("locked", !ok);
+    qBox.setAttribute("aria-disabled", String(!ok));
+    send.disabled = !ok;
+    $("gate").textContent = ok ? "Thanks. Answer as much or as little as you like." : "Tick all three boxes above to start.";
+  };
+  consents.forEach(c => c.addEventListener("change", gate));
+  gate();
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    if (!consents.every(c => c.checked)) { msg.className = "msg err"; msg.textContent = "Please tick all three boxes first."; return; }
+    if (form.elements.website.value) return; // bot
+    const answered = QS.slice(0, 6).some(([id]) => form.elements[id].value.trim());
+    if (!answered) { msg.className = "msg err"; msg.textContent = "Please answer at least one of the questions."; return; }
+    if (SCRIPT_URL.startsWith("PASTE")) { msg.className = "msg err"; msg.textContent = "The survey isn't connected to its database yet. (Owner: add the Web app URL in index.html.)"; return; }
+
+    const data = new URLSearchParams();
+    data.append("consent", "yes");
+    data.append("languages", form.elements.languages.value.trim());
+    data.append("apps", [...form.querySelectorAll('input[name="apps"]:checked')].map(x => x.value).join(", "));
+    for (const [id] of QS) data.append(id, form.elements[id].value.trim());
+
+    send.disabled = true; send.textContent = "Sending…";
+    try {
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: data });
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      form.hidden = true; $("thanks").hidden = false;
+      $("thanks").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      send.disabled = false; send.textContent = "Send my answers";
+      msg.className = "msg err"; msg.textContent = "Something went wrong sending your answers. Please check your connection and try again.";
+    }
+  });
+}
+</script>
+</body>
+</html>
