@@ -61,6 +61,7 @@ export type ThreeDPiece = {
   image?: string;
   colour: string;
   status?: string;
+  video?: string; // a short muted clip in public/, plays on loop
 };
 
 export const threeD = {
@@ -90,13 +91,14 @@ export const threeD = {
       colour: "#1E2A44",
     },
     {
-      title: "Animated short",
-      tag: "In production",
+      title: "The Nest in the Willow",
+      tag: "3D short film",
       description:
-        "A short animated scene bringing the robot to life: posed, textured and moving, with full lighting and detail.",
-      role: "Modelling, texturing, animation, lighting",
-      colour: "#7A2E2A",
-      status: "Coming December 2026",
+        "A 15 second film that follows a bee past a pond and floating rocks to a sunflower that grows, then pulls back to show the nest in the willow. Built and animated in Maya, with Paint Effects for the plants.",
+      role: "Scene building, animation, camera, Paint Effects",
+      image: "/nest-willow.jpg",
+      video: "/nest-willow.mp4",
+      colour: "#2F4A2B",
     },
   ] as ThreeDPiece[],
 };
@@ -160,14 +162,6 @@ export type Game = {
 
 export const games: Game[] = [
   {
-    // TODO: swap in the real name, a one line pitch and the repo link of your 3D game
-    title: "3D Game",
-    line: "My 3D game, built in the browser with Three.js. Play it or read the code on GitHub.",
-    meta: "3D, BROWSER. 2026.",
-    colour: "#1E2A44",
-    link: { label: "GitHub", href: "https://github.com/t2-khatri" },
-  },
-  {
     title: "Pitch Legends",
     line: "Build a football squad and simulate the season, in a browser or on your phone.",
     meta: "IOS, ANDROID, BROWSER. 2026.",
@@ -190,9 +184,9 @@ export const games: Game[] = [
 
 export const videos = {
   // Paste your channel link here when you have one to share, e.g. "https://www.youtube.com/@yourname"
-  channel: "",
+  channel: "https://www.youtube.com/@rokaison",
   intro:
-    "I work as a camera operator on live action shoots, and I care about the planning as much as the shot. These are from my university productions.",
+    "I have spent about eight years filming and writing scripts with the Roka Is On film team on YouTube, and at UWE I work as a camera operator on live action shoots. I care about the planning as much as the shot. These are from my university productions.",
   // Four frames for the film strip. Each is a YouTube video ID, plus which auto thumbnail to use.
   frames: [
     { id: "q2ovHoHDA6g", thumb: "hqdefault" },
@@ -224,7 +218,7 @@ export const videos = {
 export const about = {
   paragraphs: [
     "I grew up in Nepal and came to the UK to study. I am now in my second year of a BSc in Digital Media at UWE Bristol, working mostly in 3D, live action production and interactive work.",
-    "Right now I am animating a short 3D scene, cutting my first showreel, and building a website that shows river levels and rain forecasts across Nepal.",
+    "I have just finished The Nest in the Willow, a short 3D film made in Maya. Next I am cutting my first showreel and building a website that shows river levels and rain forecasts across Nepal.",
   ],
   line: "Looking for a 12 month placement in a small 3D and media studio, starting summer 2027.",
 };

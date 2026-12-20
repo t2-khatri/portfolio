@@ -39,7 +39,18 @@ export default function ThreeD() {
           {pieces.map((p) => (
             <li key={p.title}>
               <FadeIn>
-                {p.image ? (
+                {p.video ? (
+                  <video
+                    src={p.video}
+                    poster={p.image}
+                    className="w-full aspect-[4/3] object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={`${p.title}, ${p.tag}`}
+                  />
+                ) : p.image ? (
                   <img src={p.image} alt={`${p.title}, ${p.tag}`} className="w-full aspect-[4/3] object-cover" />
                 ) : (
                   <div className="aspect-[4/3]">
