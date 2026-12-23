@@ -6,7 +6,7 @@ import Cover from "./components/Cover";
 import Games from "./components/Games";
 import Videos from "./components/Videos";
 import ThreeD from "./components/ThreeD";
-import { site, hero, focus, projects, about, contact, videos } from "./content";
+import { site, hero, focus, projects, about, contact, videos, file } from "./content";
 
 function Hero() {
   return (
@@ -23,6 +23,7 @@ function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
             <a href="#three-d" className="btn">{hero.button}</a>
             <a href="#contact" className="text-link">{hero.link}</a>
+            <a href="#valley" className="text-link">Drive the 3D version</a>
           </div>
         </div>
         <div className="order-1 md:order-2 bg-surface p-10 md:p-14 flex justify-center">
@@ -105,7 +106,7 @@ function Portrait() {
   if (!failed) {
     return (
       <img
-        src="/portrait.jpg"
+        src={file("portrait.jpg")}
         alt="Portrait of Jeewan Khatri"
         onError={() => setFailed(true)}
         className="w-full aspect-[4/5] object-cover"

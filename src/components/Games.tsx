@@ -47,7 +47,12 @@ export default function Games() {
                   </span>
                 </button>
                 {game.link && (
-                  <p className="pb-6 -mt-2 md:pl-0 pl-[84px]">
+                  <p className="pb-6 -mt-2 md:pl-0 pl-[84px] flex gap-6">
+                    {game.play && (
+                      <a href={game.play} className="text-link text-[16px]" target="_blank" rel="noreferrer">
+                        Play it
+                      </a>
+                    )}
                     <a href={game.link.href} className="text-link text-[16px]" target="_blank" rel="noreferrer">
                       {game.link.label}
                     </a>

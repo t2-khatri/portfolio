@@ -130,3 +130,12 @@ body {
 .strip-scroll { overflow-x: auto; scrollbar-width: thin; }
 .sprockets { display: flex; gap: 14px; padding: 8px 12px; }
 .sprockets span { width: 14px; height: 9px; border-radius: 2px; background: var(--paper); flex: none; }
+
+/* Always in reach on the page version, so nobody gets stuck away from the valley */
+.to-valley {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  padding: 16px 26px; border-radius: 12px;
+  background: #ff8f45; color: #22163c; font-weight: 700; font-size: 18px; line-height: 1.2;
+}
+.to-valley:hover { background: #ffb07a; }
+.to-valley:focus-visible { outline: 3px solid #22163c; outline-offset: 3px; }

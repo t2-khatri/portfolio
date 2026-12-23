@@ -1,6 +1,9 @@
 // All the words on the site live here, so you can edit them without touching the layout.
 // House rule from the brief: no dashes of any kind in the copy.
 
+// Finds a file in public/, wherever the site is hosted.
+export const file = (name: string) => import.meta.env.BASE_URL + name;
+
 export const site = {
   name: "Jeewan Khatri",
   year: 2026,
@@ -34,7 +37,7 @@ export const hero = {
     title: "Robot, shopping centre",
     meta: "Modelled, lit and rendered by me",
     colour: "#1F4E4F",
-    image: "/robot-cover.jpg",
+    image: file("robot-cover.jpg"),
   },
 };
 
@@ -68,7 +71,7 @@ export const threeD = {
   lead: {
     title: "Robot in a shopping centre",
     tool: "Maya, Arnold",
-    image: "/robot-render.jpg",
+    image: file("robot-render.jpg"),
     caption:
       "A character modelled in Maya, lit with Arnold area lights and an HDRI sky dome, then rendered into a photograph of a real shopping centre.",
   },
@@ -79,15 +82,17 @@ export const threeD = {
       description:
         "Built up from primitives into a full character of around 39,000 vertices, with the scene lit to match the photograph behind it.",
       role: "Modelling, lighting, rendering",
-      image: "/robot-maya.jpg",
+      image: file("robot-maya.jpg"),
       colour: "#2A2622",
     },
     {
       title: "Unity environment",
       tag: "Principles of 3D Environments",
       description:
-        "An explorable 3D environment where the player finds and opens a chest, with books and objects placed around the level and interaction written in C#.",
+        "A small town you can walk around in Unity, with a café, a house to explore and a chest that opens when you find it. Books and objects are placed around the level, and the interaction is written in C#.",
       role: "Modelling (my own Maya assets), level layout, C# scripting",
+      image: file("unity-town.jpg"),
+      video: file("unity-town.mp4"),
       colour: "#1E2A44",
     },
     {
@@ -96,8 +101,8 @@ export const threeD = {
       description:
         "A 15 second film that follows a bee past a pond and floating rocks to a sunflower that grows, then pulls back to show the nest in the willow. Built and animated in Maya, with Paint Effects for the plants.",
       role: "Scene building, animation, camera, Paint Effects",
-      image: "/nest-willow.jpg",
-      video: "/nest-willow.mp4",
+      image: file("nest-willow.jpg"),
+      video: file("nest-willow.mp4"),
       colour: "#2F4A2B",
     },
   ] as ThreeDPiece[],
@@ -120,7 +125,10 @@ export const projects: Project[] = [
     description:
       "A toy shop site where three 3D toys, a bot, a bunny and a rocket, load into a live Three.js stage and come apart as you scroll. Built with GLB models, D3 charts and a pinned scrolling gallery.",
     colour: "#7A2E2A",
-    links: [{ label: "GitHub", href: "https://github.com/t2-khatri/jim-jim-kim-kim-toy-site" }],
+    links: [
+      { label: "Visit the website", href: "https://t2-khatri.github.io/jim-jim-kim-kim-toy-site/" },
+      { label: "GitHub", href: "https://github.com/t2-khatri/jim-jim-kim-kim-toy-site" },
+    ],
   },
   {
     title: "Living Garden",
@@ -136,9 +144,12 @@ export const projects: Project[] = [
     year: "2026",
     tag: "Website",
     description:
-      "A site for a plant based café in Bristol, built on Node and Express with Google and Facebook sign in, then audited and fixed across legal, UX and SEO.",
+      "A website for a plant based café in Bristol, made for my web design module with Bootstrap and jQuery. I also built a version on Node and Express with Google and Facebook sign in.",
     colour: "#3D4A2A",
-    links: [{ label: "GitHub", href: "https://github.com/t2-khatri/GreenLeafRestaurant" }],
+    links: [
+      { label: "Visit the website", href: "https://t2-khatri.github.io/GreenLeafRestaurant/" },
+      { label: "GitHub", href: "https://github.com/t2-khatri/GreenLeafRestaurant" },
+    ],
   },
   {
     title: "VideoInsight",
@@ -156,7 +167,8 @@ export type Game = {
   line: string;
   meta: string;
   colour: string;
-  image?: string; // put a screenshot in public/ and write its path here, e.g. "/game-3d.jpg"
+  image?: string; // put a screenshot in public/ and write file("game.jpg") here
+  play?: string; // where people can play it
   link?: { label: string; href: string };
 };
 
@@ -178,6 +190,7 @@ export const games: Game[] = [
     line: "A two level arcade runner in p5.js, made for my first year coursework.",
     meta: "BROWSER, P5.JS. 2026.",
     colour: "#3A2F55",
+    play: "https://t2-khatri.github.io/Nebula_Runner_Game/",
     link: { label: "GitHub", href: "https://github.com/t2-khatri/Nebula_Runner_Game" },
   },
 ];

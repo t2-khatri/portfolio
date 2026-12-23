@@ -7,7 +7,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 80);
+    const onScroll = () => setCompact((c) => window.scrollY > (c ? 20 : 140)); // the gap stops it flickering between sizes
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
