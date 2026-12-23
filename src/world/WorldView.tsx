@@ -3,15 +3,15 @@ import { Bot, Clapperboard, Flower2, Gamepad2, House, Package, Store, type Lucid
 import { file, hero } from "../content";
 import { World, onMap } from "./engine";
 import { panels } from "./Panel";
-import { Sound, defaults, tracks, type Settings } from "./sound";
+import { Sound, defaults, trackForNow, tracks, type Choice, type Settings } from "./sound";
 import { stops, type StopId } from "./stops";
 import "./world.css";
 
 // Remember the choice, if the browser lets us.
 const saved = (): Settings => {
   try {
-    const s = { ...defaults, ...JSON.parse(localStorage.getItem("valley-sound") ?? "{}") };
-    return tracks.some((t) => t.id === s.track) ? s : defaults;
+    const s = { ...defaults, ...JSON.parse(localStorage.getItem("valley-music") ?? "{}") };
+    return s.track === "auto" || tracks.some((t) => t.id === s.track) ? s : defaults;
   } catch { return defaults; }
 };
 
@@ -78,7 +78,7 @@ export default function WorldView({ onFail }: { onFail: () => void }) {
   const tune = (part: Partial<Settings>) => setAudio((a) => ({ ...a, on: true, ...part }));
   useEffect(() => {
     sound.current?.change(audio);
-    try { localStorage.setItem("valley-sound", JSON.stringify(audio)); } catch { /* private window */ }
+    try { localStorage.setItem("valley-music", JSON.stringify(audio)); } catch { /* private window */ }
   }, [audio]);
   const show = useCallback((id: StopId) => {
     setOpen(id); setPlaces(false); setMixer(false);
@@ -235,7 +235,7 @@ export default function WorldView({ onFail }: { onFail: () => void }) {
             </header>
             <fieldset>
               <legend className="sr-only">Music</legend>
-              {tracks.map((t) => (
+              {[{ id: "auto" as Choice, name: "Match the time of day", what: `Now playing ${tracks.find((t) => t.id === trackForNow())!.name}` }, ...tracks].map((t) => (
                 <label key={t.id}>
                   <input type="radio" name="track" checked={audio.track === t.id} onChange={() => tune({ track: t.id })} />
                   <span>{t.name}<small>{t.what}</small></span>

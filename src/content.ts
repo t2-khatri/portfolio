@@ -90,7 +90,7 @@ export const threeD = {
       tag: "Principles of 3D Environments",
       description:
         "A small town you can walk around in Unity, with a café, a house to explore and a chest that opens when you find it. Books and objects are placed around the level, and the interaction is written in C#.",
-      role: "Modelling (my own Maya assets), level layout, C# scripting",
+      role: "Modelling (my own Maya assets), level layout, C# scripting. The character is from Unity Starter Assets.",
       image: file("unity-town.jpg"),
       video: file("unity-town.mp4"),
       colour: "#1E2A44",

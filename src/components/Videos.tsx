@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { videos } from "../content";
 import FadeIn from "./FadeIn";
 
-const PLACEHOLDER = ["#3A3430", "#4A3F38", "#5A4A40", "#3F3A35"];
+const PLACEHOLDER = ["#38275c", "#4a2f6b", "#5d3566", "#3b2a66"];
 
 function Frame({ i }: { i: number }) {
   const f = videos.frames[i];
@@ -16,7 +16,7 @@ function Frame({ i }: { i: number }) {
     />
   ) : (
     <div className="w-full h-full flex items-end p-3" style={{ background: PLACEHOLDER[i] }}>
-      <span className="meta text-[#D8CFC1]">Frame {String(i + 1).padStart(2, "0")}</span>
+      <span className="meta text-[#cdbbe0]">Frame {String(i + 1).padStart(2, "0")}</span>
     </div>
   );
   return (
@@ -43,7 +43,7 @@ function Sprockets() {
 export default function Videos() {
   return (
     <section id="videos" className="dark scroll-mt-24 px-4 pb-4">
-      <div className="bg-[#2A2622] rounded-[24px] section">
+      <div className="bg-[#160d2a] rounded-[24px] section">
         <div className="wrap">
           <FadeIn>
             <p className="meta text-signal mb-4">002/ Film</p>
@@ -53,7 +53,7 @@ export default function Videos() {
 
           <div className="mt-14 strip-scroll">
             <motion.div
-              className="bg-[#12100E] min-w-[960px] md:min-w-0 overflow-hidden"
+              className="bg-[#0c0618] min-w-[960px] md:min-w-0 overflow-hidden"
               initial={{ x: 40 }}
               whileInView={{ x: 0 }}
               viewport={{ once: true, margin: "0px 0px -80px 0px" }}

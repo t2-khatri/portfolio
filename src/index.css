@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #F7F3EA;
-  --ink: #1F1B16;
-  --accent: #7A2E2A; /* oxblood */
-  --on-accent: #FFFFFF;
-  --surface: #EDE6D8;
-  --muted: #5C554B;
-  --line: rgba(31, 27, 22, 0.14);
+  --paper: #22163c;
+  --ink: #fff1df;
+  --accent: #ffb066; /* lantern orange */
+  --on-accent: #22163c;
+  --surface: #2f2152;
+  --muted: #cdbbe0;
+  --line: rgba(255, 241, 223, 0.18);
 }
 
 @theme {
-  --color-paper: #F7F3EA;
-  --color-ink: #1F1B16;
-  --color-accent: #7A2E2A;
-  --color-surface: #EDE6D8;
-  --color-muted: #5C554B;
+  --color-paper: #22163c;
+  --color-ink: #fff1df;
+  --color-accent: #ffb066;
+  --color-surface: #2f2152;
+  --color-muted: #cdbbe0;
   --font-serif: "Libre Caslon Text", Georgia, serif;
   --font-sans: "Karla", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-signal: #79C043;
+  --color-signal: #ffc930;
 }
 
 html { scroll-behavior: smooth; }
@@ -73,19 +73,19 @@ body {
 
 .btn {
   display: inline-block;
-  border: 1.5px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
+  border: 1.5px solid #ff8f45;
+  background: #ff8f45;
+  color: #22163c;
   padding: 14px 26px;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 16px;
   line-height: 1.2;
-  border-radius: 0;
+  border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: #ffb07a; border-color: #ffb07a; }
 
 .section { padding-block: 120px; }
 @media (max-width: 767px) { .section { padding-block: 80px; } }
@@ -101,11 +101,11 @@ body {
 }
 
 /* Dark ground sections */
-.dark { background: var(--ink); color: var(--paper); }
-.dark .rule { border-color: rgba(247, 243, 234, 0.16); }
-.dark .text-muted-d { color: #B5AC9E; }
-.dark .text-link { color: var(--paper); text-decoration-color: var(--paper); }
-.dark .text-link:hover { text-decoration-color: #79C043; }
+.dark { background: #160d2a; color: var(--ink); }
+.dark .rule { border-color: rgba(255, 241, 223, 0.18); }
+.dark .text-muted-d { color: #cdbbe0; }
+.dark .text-link { color: var(--ink); text-decoration-color: var(--ink); }
+.dark .text-link:hover { text-decoration-color: #ffc930; }
 
 /* Pixel walker: moves in steps so it reads as a sprite, not a tween */
 .walker-track { position: relative; height: 34px; overflow: hidden; }
@@ -129,7 +129,7 @@ body {
 /* Film strip */
 .strip-scroll { overflow-x: auto; scrollbar-width: thin; }
 .sprockets { display: flex; gap: 14px; padding: 8px 12px; }
-.sprockets span { width: 14px; height: 9px; border-radius: 2px; background: var(--paper); flex: none; }
+.sprockets span { width: 14px; height: 9px; border-radius: 2px; background: #fff1df; flex: none; }
 
 /* Always in reach on the page version, so nobody gets stuck away from the valley */
 .to-valley {

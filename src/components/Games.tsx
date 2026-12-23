@@ -37,7 +37,7 @@ export default function Games() {
                     <span
                       className={clsx(
                         "block font-serif text-[30px] md:text-[40px] leading-tight transition-colors",
-                        active === i ? "text-paper" : "text-muted-d group-hover:text-paper"
+                        active === i ? "text-ink" : "text-muted-d group-hover:text-ink"
                       )}
                     >
                       {game.title}

@@ -2,16 +2,26 @@
 type Hit = "ground" | "wall" | "wood" | "ball";
 
 const NOTES = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.26, 739.99]; // D major pentatonic
-export type Track = "flute" | "drive" | "calm" | "none";
+export type Track = "flute" | "drive" | "calm" | "night" | "none";
+export type Choice = Track | "auto";
 export const tracks: { id: Track; name: string; what: string }[] = [
   { id: "flute", name: "Valley flute", what: "Flute, plucked strings and a hand drum" },
   { id: "drive", name: "Sunset drive", what: "Faster, with synths and a beat" },
   { id: "calm", name: "Quiet evening", what: "Slow, soft chords" },
+  { id: "night", name: "Night sky", what: "Slow bells and crickets" },
   { id: "none", name: "No music", what: "Only the robot, birds and water" },
 ];
-export type Settings = { on: boolean; track: Track; music: number; effects: number };
-export const defaults: Settings = { on: true, track: "flute", music: 70, effects: 70 };
-const TEMPO: Record<Track, number> = { flute: 0.46, drive: 0.15, calm: 0.62, none: 0.5 };
+export type Settings = { on: boolean; track: Choice; music: number; effects: number };
+export const defaults: Settings = { on: true, track: "auto", music: 70, effects: 70 };
+const TEMPO: Record<Track, number> = { flute: 0.46, drive: 0.15, calm: 0.62, night: 0.8, none: 0.5 };
+
+// Music for the time of day, by the visitor's own clock.
+export function trackForNow(hour = new Date().getHours()): Track {
+  if (hour >= 5 && hour < 12) return "flute"; // morning
+  if (hour >= 12 && hour < 17) return "drive"; // afternoon
+  if (hour >= 17 && hour < 21) return "calm"; // evening
+  return "night";
+}
 
 export class Sound {
   private ctx = new AudioContext();
@@ -32,6 +42,7 @@ export class Sound {
   private lastHit = 0;
   private quiet = false;
   private set: Settings;
+  private playing: Track = "none";
 
   constructor(settings: Settings) {
     const c = this.ctx;
@@ -72,7 +83,6 @@ export class Sound {
   }
 
   change(next: Settings) {
-    if (next.track !== this.set.track) { this.beat = 0; this.step = 3; this.nextBeat = this.ctx.currentTime + 0.25; }
     this.set = next;
     this.level();
   }
@@ -202,15 +212,17 @@ export class Sound {
 
   // Every tune makes itself up as it goes, a few notes ahead of time.
   private plan() {
-    const now = this.ctx.currentTime, { track } = this.set, beat = TEMPO[track];
     if (this.ctx.state !== "running") return;
+    const now = this.ctx.currentTime, track = this.set.track === "auto" ? trackForNow() : this.set.track, beat = TEMPO[track];
+    if (track !== this.playing) { this.playing = track; this.beat = 0; this.step = 3; this.nextBeat = Math.max(this.nextBeat, now + 0.25); }
     if (this.nextBeat < now) this.nextBeat = now + 0.05;
     while (this.nextBeat < now + 0.4) {
       const t = this.nextBeat, b = this.beat++;
       if (track === "flute") this.fluteTune(t, b);
       if (track === "drive") this.driveTune(t, b);
       if (track === "calm") this.calmTune(t, b);
-      if (Math.random() < 0.15 * beat) this.bird(t + Math.random() * 0.3);
+      if (track === "night") this.nightTune(t, b);
+      else if (Math.random() < 0.15 * beat) this.bird(t + Math.random() * 0.3);
       this.nextBeat += beat;
     }
   }
@@ -240,6 +252,12 @@ export class Sound {
     if (bar > 0 && (s === 4 || s === 12)) this.tick(t, 0.13, 0.13, 1500);
     if (bar > 0 && s % 4 === 2) this.tick(t, 0.05, 0.05, 7000);
     if (s === 0) for (const k of [2, 2 * third, 3]) this.pad(root * k, t, TEMPO.drive * 17);
+  }
+  private nightTune(t: number, b: number) {
+    const bar = Math.floor(b / 8), s = b % 8;
+    if (s === 0) for (const f of [[123.47, 185, 293.66], [98, 146.83, 246.94], [110, 164.81, 277.18], [92.5, 138.59, 220]][bar % 4]) this.pad(f, t, TEMPO.night * 9);
+    if (s === 0 || (s !== 7 && Math.random() > 0.62)) this.pluck(NOTES[[4, 1, 5, 2][bar % 4]] * (s % 4 ? 2 : 1) * (Math.random() > 0.8 ? 1.5 : 1), t, 0.09, this.music);
+    if (Math.random() > 0.55) for (let i = 0; i < 5; i++) this.tone("sine", 4300, 4200, 0.011, 0.035, t + 0.1 + i * 0.055); // crickets
   }
   private calmTune(t: number, b: number) {
     const bar = Math.floor(b / 8), s = b % 8;
